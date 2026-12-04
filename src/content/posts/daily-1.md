@@ -3,6 +3,7 @@ title: "雑記: 現状のマイルストーン"
 date: 2026-08-25
 category: "雑記"
 tags: ["Docker", "雑記"]
+draft: true
 ---
 
 ## 概要

@@ -3,6 +3,7 @@ title: "Astroテーマの切り替えと最近の話"
 date: 2026-11-04
 category: "雑記"
 tags: ["雑記"]
+draft: true
 ---
 
 ## はじめに

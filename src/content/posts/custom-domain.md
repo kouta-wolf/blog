@@ -3,6 +3,7 @@ title: "独自ドメインを取得してみたよ"
 date: 2026-07-08
 category: "雑記"
 tags: ["雑記"]
+draft: true
 ---
 
 ## はじめに

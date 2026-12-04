@@ -3,6 +3,7 @@ title: "DB学習シリーズ2: バックアップの方式"
 date: 2026-08-13
 category: "学習ノート"
 tags: ["DB", "学習ノート"]
+draft: true
 ---
 
 ## はじめに
