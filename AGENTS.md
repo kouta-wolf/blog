@@ -53,7 +53,3 @@ docs/                   記事の書き方など（`docs/etc/`は gitignore 済�
 
 - 色はすべて`src/styles/global.css`の CSS カスタムプロパティで管理し、直接値を書かない（将来のダークモード対応のため）
 - コードブロックの色も`--code-*`変数経由で`astro.config.mjs`の expressiveCode 設定に渡している
-
-## 注意
-
-- `README.md`、`hexwolf-blog-handoff.md`の技術スタック記述（React、Tailwind）は古い。現状はこのファイルと`package.json`を正とする

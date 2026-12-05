@@ -9,8 +9,8 @@
 
 ## 技術スタック(決定事項、ポートフォリオと共通)
 - **SSG**: Astro(`output: 'static'`)
-- **UIライブラリ**: React(アイランドとして部分使用、`@astrojs/react`)
-- **スタイル**: Tailwind CSS v4(`@tailwindcss/vite`方式)
+- **UIライブラリ**: なし(当初はReactを予定していたが、デザイン刷新時に削除)
+- **スタイル**: 素のCSS(scoped style、CSSカスタムプロパティ。当初はTailwind CSS v4だったが、デザイン刷新時に移行)
 - **ホスティング**: Cloudflare(Workers/Pages統合基盤。ポートフォリオと同様、GitHubリポジトリ連携でmainブランチpush時に自動デプロイする想定)
 - **リポジトリ**: ポートフォリオとは別リポジトリにする方針(モノレポにしない。Cloudflareのビルド設定がシンプルに保てるため)
 
