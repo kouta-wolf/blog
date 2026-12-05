@@ -8,10 +8,10 @@ HexWolfの個人ブログです。Zennのようにきちんと整った技術記
 ## 技術スタック
 
 - **SSG**: [Astro](https://astro.build)
-- **UIライブラリ**: [React](https://react.dev)
-- **スタイル**: [Tailwind CSS v4](https://tailwindcss.com)
+- **スタイル**: 素のCSS（scoped style、CSSカスタムプロパティ）
+- **コードブロック**: [Expressive Code](https://expressive-code.com)
 - **記事管理**: Astro Content Collections
-- **ホスティング**: Cloudflare Workers & Pages
+- **ホスティング**: Cloudflare Workers
 
 ## 今後について
 
