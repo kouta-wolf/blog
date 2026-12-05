@@ -3,6 +3,7 @@ title: "チーム開発をやってみた感想"
 date: 2026-11-25
 category: "雑記"
 tags: ["雑記"]
+draft: true
 ---
 
 ## はじめに
