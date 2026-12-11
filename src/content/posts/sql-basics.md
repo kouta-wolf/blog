@@ -11,7 +11,7 @@ tags: ["SQL", "学習ノート"]
 その上でデータベースを操作するSQLは非常に大事な言語となります。
 というわけで自分なりにまとめたSQLのSELECTをまとめてみました。
 
-前提としてPostgreSQLを想定していますが、SELECTはそこまで差異はないはずです。
+前提としてPostgreSQLを想定しています。とりわけLIMITは書き方が違います。
 またSQL実行におけるデータの具体例は出しません
 
 ## SELECT句
@@ -43,8 +43,8 @@ SELECT price * quantity AS total FROM orders;
 -- CASE式で条件分岐を使うことができる
 SELECT name,
   CASE
-	 WHEN age >= 20 THEN '成人'
-	 ELSE '未成年'
+    WHEN age >= 20 THEN '成人'
+    ELSE '未成年'
   END AS status
 FROM users;
 
@@ -56,10 +56,9 @@ SELECT UPPER(name), LOWER(name) FROM users;
 ## WHERE句
 
 演算子を使った検索条件を指定して、テーブルデータと重なる部分を抽出します
-ベン図で例えるなら`A ∩ B`みたいな感じです
 
 ```sql
--- 基本形 FROMの後にWHERE
+-- 基本形 FROMの後にW HERE
 SELECT * FROM users WHERE age >= 20;
 ```
 
@@ -69,7 +68,7 @@ SELECT * FROM users WHERE age >= 20;
 | >   | 大きい   | OR              | または                            |
 | >=  | 以上    | BETWEEN a AND b | a以上b以下                         |
 | <   | 小さい   | IN              | いずれかを含む(まとめて指定する時に良い。ORの代わり)   |
-| <=  | 以下    | LIKE            | 文字列の1ぶとを含むパターン(%は0文字、_は任意の1文字) |
+| <=  | 以下    | LIKE            | 文字列の一部を含むパターン(0文字以上の任意の文字列) |
 | !=  | 等しくない | IS NULL         | NULL値のフィールド                    |
 |     |       | IS NOT NULL     | 値のあるフィールド                      |
 
@@ -94,17 +93,17 @@ SELECT name, age FROM users ORDER BY age DESC;
 またORDER BY句は`,`の使用で複数条件を入れられます。
 
 ```sql
-SELECT id, name, age FROM users ORDER BY id, age DESC;
+SELECT name, age FROM users ORDER BY age DESC, name;
 ```
 
 ## LIMIT句
 
 SQLでの出力レコード数を制限します。
-基本的に全てのデータを取得すると負荷が高くなるため、明示しなければ暗黙的に`LIMIT 1000;`がある場合があります。
+pgAdminやDBeaverなどのクライアントツールは暗黙的に`LIMIT 1000`が入ることがありますが、大きなデータを扱う時はLIMITで制限することを意識したいですね。
 
 ```sql
 -- 基本形
-SELECT name, age FROM users where age >= 20 ORDER BY id LIMIT 10; -- レコード数を10に抑える
+SELECT name, age FROM users WHERE age >= 20 ORDER BY id LIMIT 10; -- レコード数を10に抑える
 ```
 
 ## GROUP BY句
@@ -125,14 +124,14 @@ SELECT company, COUNT(DISTINCT name) FROM users GROUP BY company;
 
 ```sql
 -- 基本形
-SELECT company, COUNT(DISTINCT name) FROM users GROUP BY company HAVING COUNT(name) > 2;
+SELECT company, COUNT(DISTINCT name) FROM users GROUP BY company HAVING COUNT(DISTINCT name) > 2;
 ```
 
 ## JOIN句
 
 単一テーブルだけでなく複数テーブルを組み合わせた処理も可能にします。
 
-テーブル設計によりますが第三正規化と呼ばれるところまでテーブルを分散させると、例えばusersテーブルのカラム名には部署名ではなく部署idのみが書かれるようになります。
+テーブル設計によりますが第3正規形と呼ばれるところまでテーブルを分散させると、例えばusersテーブルのカラム名には部署名ではなく部署idのみが書かれるようになります。
 
 全て単一のテーブルに書けばいいという設計は、部署名が変わるとその部署に所属するusers全てを変更する処理が発生するため、現実的に悪手です。
 ただusersテーブル単体だけで抽出した場合、部署名等はidで表示されるため分かりづらいものとなります。
@@ -141,7 +140,7 @@ SELECT company, COUNT(DISTINCT name) FROM users GROUP BY company HAVING COUNT(na
 
 ```sql
 -- 基本形
-SELECT users.name, category.name FROM users INNER JOIN category ON users.user_id = category.user_id;
+SELECT users.name AS user_name, departments.name AS department_name FROM users INNER JOIN departments ON users.department_id = departments_id;
 ```
 
 - id等でそれぞれidを紐づける
